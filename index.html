@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Saúde Bradesco - Proteção Completa para Empreendedores | Rio de Janeiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-4 fixed w-full top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://via.placeholder.com/120x40/ffffff/0d47a1?text=BRADESCO" alt="Bradesco" class="h-10">
+                <span class="text-lg font-semibold">Saúde Empresarial</span>
+            </div>
+            <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                <i class="fab fa-whatsapp mr-2"></i>Falar Agora
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white pt-24 pb-16 min-h-screen flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-6">
+                        <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                            <span class="text-yellow-300">Proteja</span> seu negócio com o melhor plano de saúde do Rio
+                        </h1>
+                        <p class="text-xl text-blue-100">
+                            Soluções exclusivas Bradesco Saúde para empreendedores cariocas. Cobertura nacional, atendimento premium e condições especiais para sua empresa.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToForm()" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 pulse-animation">
+                            <i class="fas fa-heart-pulse mr-2"></i>Solicitar Proposta Grátis
+                        </button>
+                        <button onclick="openWhatsApp()" class="border-2 border-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300">
+                            <i class="fab fa-whatsapp mr-2"></i>Conversar no WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 pt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-300">95%</div>
+                            <div class="text-sm text-blue-100">Satisfação</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-300">24h</div>
+                            <div class="text-sm text-blue-100">Atendimento</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-300">1000+</div>
+                            <div class="text-sm text-blue-100">Empresas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="glassmorphism rounded-2xl p-8 shadow-2xl float-animation">
+                        <h3 class="text-2xl font-bold mb-6 text-center">
+                            <i class="fas fa-clipboard-check text-yellow-300 mr-2"></i>
+                            Receba sua Proposta em 5 minutos
+                        </h3>
+                        <form id="leadForm" class="space-y-4">
+                            <div>
+                                <input type="text" id="nome" placeholder="Seu nome completo" 
+                                       class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 border-none outline-none focus:ring-4 focus:ring-yellow-300/50" required>
+                            </div>
+                            <div>
+                                <input type="email" id="email" placeholder="Seu melhor e-mail" 
+                                       class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 border-none outline-none focus:ring-4 focus:ring-yellow-300/50" required>
+                            </div>
+                            <div>
+                                <input type="tel" id="telefone" placeholder="(21) 9 9999-9999" 
+                                       class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 border-none outline-none focus:ring-4 focus:ring-yellow-300/50" required>
+                            </div>
+                            <div>
+                                <input type="text" id="empresa" placeholder="Nome da sua empresa" 
+                                       class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-500 border-none outline-none focus:ring-4 focus:ring-yellow-300/50" required>
+                            </div>
+                            <div>
+                                <select id="funcionarios" 
+                                        class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 border-none outline-none focus:ring-4 focus:ring-yellow-300/50" required>
+                                    <option value="">Quantos funcionários?</option>
+                                    <option value="2-10">2 a 10 funcionários</option>
+                                    <option value="11-30">11 a 30 funcionários</option>
+                                    <option value="31-100">31 a 100 funcionários</option>
+                                    <option value="100+">Mais de 100 funcionários</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-4 rounded-lg font-bold text-lg transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-paper-plane mr-2"></i>Receber Proposta Agora
+                            </button>
+                        </form>
+                        <div class="text-center mt-4 text-sm text-blue-100">
+                            <i class="fas fa-shield-alt mr-1"></i>
+                            100% seguro e sem compromisso
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios para Empreendedores -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Por que empreendedores do Rio escolhem Bradesco Saúde?</h2>
+                <p class="text-xl text-gray-600">Soluções pensadas especialmente para o mundo dos negócios</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-4xl mb-4">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Rede Premium no Rio</h3>
+                    <p class="text-gray-600">Acesso aos melhores hospitais do Rio: Copa D'Or, Samaritano, Quinta D'Or e toda a rede de excelência.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Descontos Progressivos</h3>
+                    <p class="text-gray-600">Quanto mais funcionários, maior o desconto. Condições especiais para empresas em crescimento.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Agilidade Empresarial</h3>
+                    <p class="text-gray-600">Aprovação em até 48h, gestão digital completa e suporte dedicado para empresários.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-red-600 text-4xl mb-4">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Telemedicina 24h</h3>
+                    <p class="text-gray-600">Consultas online a qualquer hora, perfeito para empresários que não param nunca.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-yellow-600 text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Cobertura Nacional</h3>
+                    <p class="text-gray-600">Proteção em todo o Brasil para suas viagens de negócios e expansão da empresa.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="text-indigo-600 text-4xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Gestão Simplificada</h3>
+                    <p class="text-gray-600">Plataforma online para incluir/excluir beneficiários, consultar extratos e mais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg py-16 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Não perca tempo! Sua empresa merece o melhor.</h2>
+            <p class="text-xl mb-8 text-blue-100">Mais de 1.000 empresários no Rio já confiam na nossa expertise.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>Falar com Especialista Agora
+                </button>
+                <button onclick="scrollToForm()" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-calculator mr-2"></i>Simular Preços
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">O que dizem nossos clientes empresários</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Marcelo Silva</h4>
+                            <p class="text-gray-600 text-sm">CEO, TechStart RJ</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Mudou completamente a gestão da saúde na nossa startup. Atendimento rápido e qualidade excepcional no Copa D'Or."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Ana Rodrigues</h4>
+                            <p class="text-gray-600 text-sm">Diretora, Construtora Carioca</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"O custo-benefício é imbatível. Conseguimos cobrir toda nossa equipe com economia real no orçamento."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                            R
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Roberto Santos</h4>
+                            <p class="text-gray-600 text-sm">Sócio, Consultoria Business</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"A telemedicina salvou nossa produtividade. Consultas rápidas sem sair do escritório em Copacabana."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgência -->
+    <section class="bg-red-600 py-12 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">
+                <i class="fas fa-clock mr-2"></i>
+                Oferta Especial por Tempo Limitado!
+            </h2>
+            <p class="text-xl mb-6">
+                Primeiros 3 meses com <strong>50% de desconto</strong> para novas empresas
+            </p>
+            <div class="flex justify-center items-center space-x-8 mb-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold" id="days">00</div>
+                    <div class="text-sm">Dias</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold" id="hours">00</div>
+                    <div class="text-sm">Horas</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold" id="minutes">00</div>
+                    <div class="text-sm">Minutos</div>
+                </div>
+            </div>
+            <button onclick="openWhatsApp()" class="bg-yellow-400 hover:bg-yellow-300 text-red-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 pulse-animation">
+                <i class="fas fa-fire mr-2"></i>Garantir Desconto Agora
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Bradesco Saúde Empresarial</h3>
+                    <p class="text-gray-400">Proteção completa para empreendedores e suas equipes no Rio de Janeiro.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contato</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <div><i class="fas fa-phone mr-2"></i>(21) 3000-0000</div>
+                        <div><i class="fas fa-envelope mr-2"></i>saude@bradesco.com.br</div>
+                        <div><i class="fas fa-map-marker-alt mr-2"></i>Rio de Janeiro, RJ</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Atendimento</h4>
+                    <div class="text-gray-400">
+                        <div>24 horas por dia</div>
+                        <div>7 dias por semana</div>
+                        <div>365 dias no ano</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-6 m-4 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">
+                    <i class="fab fa-whatsapp text-green-500 mr-2"></i>
+                    Assistente Virtual
+                </h3>
+                <button onclick="closeChatModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatMessages" class="h-64 overflow-y-auto mb-4 p-4 bg-gray-50 rounded">
+                <div class="mb-3">
+                    <div class="bg-green-500 text-white p-3 rounded-lg inline-block">
+                        Olá! Sou a Sofia, sua assistente virtual da Bradesco Saúde! 👋
+                        <br><br>
+                        Vou te ajudar a encontrar o melhor plano para sua empresa no Rio de Janeiro.
+                        <br><br>
+                        Pode me falar sobre seu negócio?
+                    </div>
+                </div>
+            </div>
+            <div class="flex">
+                <input type="text" id="chatInput" placeholder="Digite sua mensagem..." 
+                       class="flex-1 px-4 py-2 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                <button onclick="sendChatMessage()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-lg">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const endTime = now + (3 * 24 * 60 * 60 * 1000); // 3 days from now
+            const timeLeft = endTime - now;
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 60000);
+        updateCountdown();
+
+        // Form handling
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                telefone: document.getElementById('telefone').value,
+                empresa: document.getElementById('empresa').value,
+                funcionarios: document.getElementById('funcionarios').value
+            };
+            
+            // Simulate form submission
+            alert('Obrigado! Sua proposta será enviada em até 5 minutos para o e-mail informado. Nossa equipe entrará em contato em breve!');
+            
+            // Reset form
+            this.reset();
+            
+            // Open WhatsApp with pre-filled message
+            const message = `Olá! Acabei de solicitar uma proposta pelo site. Meu nome é ${formData.nome}, da empresa ${formData.empresa}. Gostaria de mais informações sobre os planos de saúde.`;
+            window.open(`https://wa.me/5521999999999?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        // WhatsApp functions
+        function openWhatsApp() {
+            document.getElementById('chatModal').classList.remove('hidden');
+        }
+
+        function closeChatModal() {
+            document.getElementById('chatModal').classList.add('hidden');
+        }
+
+        function scrollToForm() {
+            document.getElementById('leadForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Chat functionality
+        let chatHistory = [];
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addChatMessage(message, 'user');
+                input.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const response = generateAIResponse(message);
+                    addChatMessage(response, 'bot');
+                }, 1000);
+            }
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'mb-3';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `<div class="bg-blue-500 text-white p-3 rounded-lg inline-block ml-auto">${message}</div>`;
+                messageDiv.style.textAlign = 'right';
+            } else {
+                messageDiv.innerHTML = `<div class="bg-gray-200 text-gray-800 p-3 rounded-lg inline-block">${message}</div>`;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            if (message.includes('preço') || message.includes('valor') || message.includes('quanto')) {
+                return `Os valores variam conforme o número de funcionários e plano escolhido. Para sua empresa, posso preparar uma cotação personalizada! 💰
+
+Quantos funcionários vocês são? Isso me ajuda a calcular o melhor preço.`;
+            }
+            
+            if (message.includes('funcionários') || message.includes('pessoas') || /\d+/.test(message)) {
+                return `Perfeito! Para esse número de funcionários temos condições especiais. 🎯
+
+Gostaria de agendar uma reunião por telefone para apresentar as melhores opções? Posso encaixar hoje mesmo!`;
+            }
+            
+            if (message.includes('reunião') || message.includes('agendar') || message.includes('sim')) {
+                return `Excelente! Vou agendar uma reunião para você. 📅
+
+Qual horário prefere?
+• Manhã (09h às 12h)  
+• Tarde (14h às 17h)
+• Noite (18h às 20h)
+
+Me passe seu telefone e escolha o horário!`;
+            }
+            
+            if (message.includes('hospital') || message.includes('rede')) {
+                return `Nossa rede no Rio é TOP! 🏥 Principais hospitais:
+
+• Copa D'Or (Copacabana)
+• Samaritano (Botafogo)  
+• Quinta D'Or (Barra)
+• São Lucas (Copacabana)
+• Casa de Saúde São José
+
+Cobertura em toda Zona Sul, Barra e Centro!`;
+            }
+            
+            if (message.includes('empresa') || message.includes('negócio')) {
+                return `Que legal! Me conta mais sobre sua empresa: 🏢
+
+• Qual o ramo de atividade?
+• Quantos funcionários?
+• Região do Rio onde fica?
+
+Com essas informações consigo montar a proposta ideal!`;
+            }
+            
+            return `Entendi! Para te ajudar melhor, preciso saber: 🤔
+
+1️⃣ Quantos funcionários na empresa?
+2️⃣ Qual região do Rio vocês ficam?
+3️⃣ Já têm plano de saúde ou seria o primeiro?
+
+Com essas infos monto uma proposta sob medida!`;
+        }
+
+        // Enter key support for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+
+        // Phone mask
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 11) {
+                value = value.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/, '($1) $2 $3-$4');
+            } else if (value.length >= 10) {
+                value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+            }
+            e.target.value = value;
+        });
+    </script>
+
+</body>
+</html>
